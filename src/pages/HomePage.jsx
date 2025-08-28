@@ -52,7 +52,7 @@ const HomePage = () => {
   ];
 
   const testimonials = [
-    { name: 'Marie Dubois', city: 'Montréal', rating: 5, comment: 'Service exceptionnel ! J\'ai trouvé un plombier certifié en quelques minutes pour mes travaux à Québec.', avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face' },
+    { name: 'Marie Dubois', city: 'Montréal', rating: 5, comment: 'Service exceptionnel ! J\'ai trouvé un plombier certifié en quelques minutes pour mes travaux à Québec.', avatar: 'https://plus.unsplash.com/premium_photo-1688350839154-1a131bccd78a?q=80&w=1469&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
     { name: 'Jean Tremblay', city: 'Québec', rating: 5, comment: 'Plateforme très intuitive. Les artisans du Québec sont vraiment qualifiés. Parfait pour un devis travaux rapide.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face' },
     { name: 'Sophie Martin', city: 'Laval', rating: 5, comment: 'Excellent pour ma rénovation résidentielle Québec. Je recommande vivement ce connecteur artisans Québec !', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face' }
   ];
@@ -190,7 +190,7 @@ const HomePage = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-center mb-12"><h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Ce que disent nos clients</h2></motion.div>
               <div className="grid md:grid-cols-3 gap-8">
-                {testimonials.map((testimonial, index) => (<motion.div key={index} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: index * 0.2 }}><Card className="h-full"><CardContent className="p-6"><div className="flex items-center mb-4"><img  className="w-12 h-12 rounded-full mr-4 object-cover" alt={`Témoignage de ${testimonial.name} pour des travaux à ${testimonial.city}`} src={testimonial.avatar} /><img  alt="Smiling woman profile picture" class="w-12 h-12 rounded-full mr-4 object-cover" src="https://images.unsplash.com/photo-1649696541574-9e74c5cf34b5" /><div><h4 className="font-semibold">{testimonial.name}</h4><p className="text-sm text-gray-600">{testimonial.city}</p></div></div><div className="flex mb-3">{[...Array(testimonial.rating)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />))}</div><p className="text-gray-700 italic">"{testimonial.comment}"</p></CardContent></Card></motion.div>))}
+                {testimonials.map((testimonial, index) => (<motion.div key={index} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: index * 0.2 }}><Card className="h-full"><CardContent className="p-6"><div className="flex items-center mb-4"><img  className="w-12 h-12 rounded-full mr-4 object-cover" alt={`Témoignage de ${testimonial.name} pour des travaux à ${testimonial.city}`} src={testimonial.avatar} /><div><h4 className="font-semibold">{testimonial.name}</h4><p className="text-sm text-gray-600">{testimonial.city}</p></div></div><div className="flex mb-3">{[...Array(testimonial.rating)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />))}</div><p className="text-gray-700 italic">"{testimonial.comment}"</p></CardContent></Card></motion.div>))}
               </div>
             </div>
           </section>
@@ -202,7 +202,7 @@ const HomePage = () => {
                 <p className="text-xl text-blue-100 mb-8">{t('ctaSubtitle')}</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-semibold" onClick={() => navigate('/search')}>{t('getStarted')}<ArrowRight className="w-5 h-5 ml-2" /></Button>
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600" onClick={() => navigate('/about')}>En savoir plus</Button>
+                  <Button size="lg" variant="outline" className="border-white text-black hover:bg-white hover:text-blue-600" onClick={() => navigate('/about')}>En savoir plus</Button>
                 </div>
               </motion.div>
             </div>

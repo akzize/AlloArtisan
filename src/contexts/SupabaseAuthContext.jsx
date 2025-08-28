@@ -80,7 +80,7 @@ export const AuthProvider = ({ children }) => {
         password, 
         options: {
             ...options,
-            emailRedirectTo: `${window.location.origin}/auth/confirm`
+            emailRedirectTo: `${window.location.origin}/auth/confirm` 
         }
     }),
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
