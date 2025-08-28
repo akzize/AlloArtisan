@@ -129,6 +129,7 @@ const OnboardingPage = () => {
       setIsUploading(true);
       try {
         const identityPath = `${user.id}/identity_${identityFile.name}`;
+        console.log('Uploading identity document to:', identityPath);
         await uploadFile(identityFile, identityPath);
         
         let licensePath = null;
