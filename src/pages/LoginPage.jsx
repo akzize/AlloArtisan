@@ -12,6 +12,8 @@ import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { useToast } from '@/components/ui/use-toast';
 import { useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ForgotPassword from "@/components/ForgotPassword";
+
 
 const LoginPage = ({ isModal = false }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -19,6 +21,7 @@ const LoginPage = ({ isModal = false }) => {
   const { signIn, signInWithGoogle } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   const validationSchema = useMemo(() => {
     return z.object({
@@ -116,6 +119,15 @@ const LoginPage = ({ isModal = false }) => {
           <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512"><path fill="currentColor" d="M488 261.8C488 403.3 381.5 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 126 23.4 172.9 61.9l-76.3 64.5c-24.4-23.4-58.2-38.3-96.6-38.3-87.6 0-158.9 71.2-158.9 158.9s71.3 158.9 158.9 158.9c97.2 0 133.7-56.2 138.8-85.3H248v-85.3h236.1c2.3 12.7 3.9 26.9 3.9 41.4z"></path></svg>
           Continuer avec Google
         </Button> */}
+<p className="mt-2 text-sm text-slate-600 text-center">
+  <button
+    type="button"
+    className="text-blue-600 underline"
+    onClick={() => setShowForgotPassword(true)}
+  >
+    Forgot password?
+  </button>
+</p>
 
       <p className="mt-4 text-sm text-slate-600 text-center">
         {t('noAccount')}{' '}
@@ -125,6 +137,10 @@ const LoginPage = ({ isModal = false }) => {
   );
 
   return (
+     <div className="max-w-md mx-auto mt-10">
+      {showForgotPassword ? (
+        <ForgotPassword setShowForgotPassword={setShowForgotPassword} />
+      ) : (
     <>
       <Helmet>
         <title>Connexion — AlloArtisan</title>
@@ -141,6 +157,9 @@ const LoginPage = ({ isModal = false }) => {
         </div>
       </PageWrapper>
     </>
+          )}
+    </div>
+
   );
 };
 
