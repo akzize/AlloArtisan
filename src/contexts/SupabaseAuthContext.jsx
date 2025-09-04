@@ -84,8 +84,8 @@ export const AuthProvider = ({ children }) => {
         }
     }),
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
-    signInWithGoogle: () => supabase.auth.signInWithOAuth({ 
-      provider: 'google', 
+    signInWithGoogle: () => supabase.auth.signInWithOAuth({
+      provider: 'google',
       options: { redirectTo: `${window.location.origin}/auth-redirect` }
     }),
     signOut: () => supabase.auth.signOut(),

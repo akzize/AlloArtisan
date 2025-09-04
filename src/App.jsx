@@ -28,6 +28,8 @@ import AuthRedirect from '@/pages/AuthRedirect';
 import ConfirmEmailPage from '@/pages/ConfirmEmailPage';
 import PostProjectPage from '@/pages/PostProjectPage';
 import ReviewsPage from '@/pages/ReviewsPage';
+import ResetPassword from "@/pages/ResetPassword";
+
 
 const SeoManager = () => {
   const { language } = useLanguage();
@@ -56,6 +58,7 @@ const AppContent = () => {
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/auth-redirect" element={<AuthRedirect />} />
                   <Route path="/auth/confirm" element={<ConfirmEmailPage />} />
+                  <Route path="/auth/reset-password" element={<ResetPassword />} />
                   <Route path="/post-project" element={<PostProjectPage />} />
                   <Route path="/search" element={<SearchPage />} />
                   <Route path="/profile" element={<ProfilePage />} />
